@@ -176,6 +176,18 @@ render_hero(
     "📉",
 )
 
+# Автоматическая подготовка демонстрационных артефактов при первом запуске в облаке.
+_required_artifacts = ["models/churn_pipeline.joblib","models/metadata.json","models/reference_features.csv","data/customers.csv","reports/feature_importance.csv"]
+if not all(Path(path).exists() for path in _required_artifacts):
+    try:
+        with st.spinner("Создаём синтетическую клиентскую базу и обучаем модель оттока…"):
+            from churn_intelligence.train import run_training
+            run_training(rows=3000, seed=42)
+    except Exception as error:
+        st.error("Не удалось автоматически подготовить демонстрационную модель.")
+        st.exception(error)
+        st.stop()
+
 model_path = Path("models/churn_pipeline.joblib")
 metadata_path = Path("models/metadata.json")
 reference_path = Path("models/reference_features.csv")
