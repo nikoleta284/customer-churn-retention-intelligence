@@ -8,6 +8,10 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from churn_intelligence.data import NUMERIC_FEATURES
+from churn_intelligence.monitoring import drift_report
+from churn_intelligence.predict import score_customers
+
 
 def apply_dashboard_style(project_name: str, icon: str) -> str:
     """Настройка темы, фирменной панели и навигации."""
@@ -162,10 +166,6 @@ def render_metrics(items: list[tuple[str, str, str | None]]) -> None:
     for column, (label, value, delta) in zip(columns, items):
         with column:
             st.metric(label, value, delta)
-
-from churn_intelligence.data import NUMERIC_FEATURES
-from churn_intelligence.monitoring import drift_report
-from churn_intelligence.predict import score_customers
 
 st.set_page_config(page_title="Аналитика оттока клиентов", page_icon="📉", layout="wide")
 apply_dashboard_style("Customer Churn", "📉")
