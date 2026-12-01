@@ -61,7 +61,12 @@ metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
 metrics = metadata["test_metrics"]
 
 st.sidebar.subheader("Сведения о модели")
-st.sidebar.write(f"Алгоритм: **{metadata['model_name']}**")
+model_labels = {
+    "logistic_regression": "Логистическая регрессия",
+    "random_forest": "Случайный лес",
+    "hist_gradient_boosting": "Градиентный бустинг",
+}
+st.sidebar.write(f"Алгоритм: **{model_labels.get(metadata['model_name'], metadata['model_name'])}**")
 st.sidebar.write(f"Порог риска: **{metadata['threshold']:.2f}**")
 
 a, b, c, d = st.columns(4)
@@ -82,20 +87,37 @@ risk_translation = {
     "critical": "Критический",
 }
 scored["уровень_риска"] = scored["risk_band"].map(risk_translation)
+contract_translation = {
+    "monthly": "Помесячный",
+    "annual": "Годовой",
+    "biennial": "На два года",
+}
+action_translation = {
+    "standard_journey": "Стандартная коммуникация",
+    "proactive_check_in": "Персональное обращение",
+    "retention_offer": "Предложение по удержанию",
+    "priority_human_outreach": "Приоритетный контакт менеджера",
+}
+scored["тип_договора"] = scored["contract_type"].map(contract_translation).fillna(
+    scored["contract_type"]
+)
+scored["действие_для_удержания"] = scored["recommended_action"].map(
+    action_translation
+).fillna(scored["recommended_action"])
 high_risk = scored[scored["risk_band"].isin(["high", "critical"])]
 
 st.subheader("Очередь удержания")
 st.write(f"Клиентов с высоким или критическим риском: **{len(high_risk):,}**")
 st.dataframe(
-    scored[["customer_id", "tenure_months", "contract_type", "monthly_charges",
-            "churn_probability", "уровень_риска", "recommended_action"]].head(100).rename(
+    scored[["customer_id", "tenure_months", "тип_договора", "monthly_charges",
+            "churn_probability", "уровень_риска", "действие_для_удержания"]].head(100).rename(
         columns={
             "customer_id": "Клиент",
             "tenure_months": "Стаж, месяцев",
-            "contract_type": "Тип договора",
+            "тип_договора": "Тип договора",
             "monthly_charges": "Платёж в месяц",
             "churn_probability": "Вероятность оттока",
-            "recommended_action": "Рекомендуемое действие",
+            "действие_для_удержания": "Рекомендуемое действие",
         }
     ),
     use_container_width=True,
