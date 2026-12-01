@@ -11,17 +11,28 @@ from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    average_precision_score, brier_score_loss, confusion_matrix, f1_score,
-    fbeta_score, precision_score, recall_score, roc_auc_score,
+    average_precision_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    fbeta_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
 from sklearn.model_selection import (
-    StratifiedKFold, cross_val_predict, cross_val_score, train_test_split,
+    StratifiedKFold,
+    cross_val_predict,
+    cross_val_score,
+    train_test_split,
 )
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from churn_intelligence.data import (
-    CATEGORICAL_FEATURES, FEATURE_COLUMNS, NUMERIC_FEATURES,
+    CATEGORICAL_FEATURES,
+    FEATURE_COLUMNS,
+    NUMERIC_FEATURES,
 )
 
 
